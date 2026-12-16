@@ -1,7 +1,5 @@
 # Teleport Chatbot — Laravel
 
-Aplikasi sudah dipindah ke **Laravel 12**. Database MySQL **`teleport_chatbot` tidak diubah** (schema tetap 19 tabel lama).
-
 ## URL (XAMPP)
 
 Base: `http://localhost/chatbot_Web`  
