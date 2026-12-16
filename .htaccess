@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /chatbot_Web/
+
+    # Canonical: /chatbot_Web/public/... → /chatbot_Web/...
+    RewriteCond %{THE_REQUEST} \s/+chatbot_Web/public/([^\s?]*) [NC]
+    RewriteRule ^public/(.*)$ /chatbot_Web/%1 [R=301,L]
+
+    # File/folder statis di public/ (css, js, images, widget, ...)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/chatbot_Web/public/$1 -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/chatbot_Web/public/$1 -d
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Front controller Laravel (index.php di root project)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

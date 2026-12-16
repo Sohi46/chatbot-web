@@ -1,0 +1,508 @@
+/* ============================================================
+   TeleBot Chat Widget CSS
+   PT. Teleport Data Persada
+   ============================================================ */
+
+.telebot-widget {
+    --telebot-primary: #0066CC;
+    --telebot-primary-dark: #004C99;
+    --telebot-bg: #FFFFFF;
+    --telebot-text: #1E293B;
+    --telebot-text-muted: #64748B;
+    --telebot-border: #E2E8F0;
+    --telebot-user-bg: #0066CC;
+    --telebot-user-text: #FFFFFF;
+    --telebot-bot-bg: #F1F5F9;
+    --telebot-bot-text: #1E293B;
+    --telebot-radius: 12px;
+    --telebot-shadow: 0 8px 30px rgba(0,0,0,0.15);
+
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99999;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+}
+
+/* Dark Mode */
+.telebot-widget.dark {
+    --telebot-bg: #1E293B;
+    --telebot-text: #F1F5F9;
+    --telebot-text-muted: #94A3B8;
+    --telebot-border: #334155;
+    --telebot-bot-bg: #334155;
+    --telebot-bot-text: #F1F5F9;
+}
+
+/* Toggle Button */
+.telebot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--telebot-primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--telebot-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    transition: transform 0.3s, background 0.3s;
+    position: relative;
+    z-index: 2;
+}
+.telebot-toggle:hover { transform: scale(1.05); background: var(--telebot-primary-dark); }
+.telebot-toggle-close { display: none; font-size: 20px; }
+.telebot-widget.open .telebot-toggle-icon { display: none; }
+.telebot-widget.open .telebot-toggle-close { display: block; }
+
+/* Chat Window */
+.telebot-chat-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+    width: 380px;
+    height: 550px;
+    background: var(--telebot-bg);
+    border-radius: var(--telebot-radius);
+    box-shadow: var(--telebot-shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3;
+}
+.telebot-widget.open .telebot-chat-window {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: all;
+}
+
+/* Header */
+.telebot-header {
+    background: var(--telebot-primary);
+    color: #fff;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.telebot-header-info { display: flex; align-items: center; gap: 12px; }
+.telebot-avatar {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+}
+.telebot-title { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.telebot-subtitle { font-size: 12px; opacity: 0.88; font-weight: 500; }
+.telebot-header-actions { display: flex; gap: 4px; }
+.telebot-btn-icon {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: #fff;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+.telebot-btn-icon:hover { background: rgba(255,255,255,0.3); }
+.telebot-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37, 211, 102, 0.9) !important;
+    text-decoration: none;
+}
+.telebot-whatsapp:hover { background: #25D366 !important; }
+
+/* Messages */
+.telebot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scroll-behavior: smooth;
+}
+.telebot-messages::-webkit-scrollbar { width: 4px; }
+.telebot-messages::-webkit-scrollbar-thumb { background: var(--telebot-border); border-radius: 4px; }
+
+.telebot-message { max-width: 85%; animation: fadeInUp 0.3s ease; }
+.telebot-message-user { align-self: flex-end; }
+.telebot-message-assistant { align-self: flex-start; }
+
+.telebot-message-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    word-wrap: break-word;
+}
+.telebot-message-user .telebot-message-bubble {
+    background: var(--telebot-user-bg);
+    color: var(--telebot-user-text);
+    border-bottom-right-radius: 4px;
+}
+.telebot-message-assistant .telebot-message-bubble {
+    background: var(--telebot-bot-bg);
+    color: var(--telebot-bot-text);
+    border-bottom-left-radius: 4px;
+}
+.telebot-message-bubble .telebot-link {
+    color: #128C7E;
+    text-decoration: underline;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    word-break: break-all;
+}
+.telebot-message-bubble .telebot-wa-link {
+    font-weight: 600;
+}
+.telebot-message-bubble .telebot-link:hover {
+    color: #075E54;
+}
+.telebot-widget.dark .telebot-message-bubble .telebot-link {
+    color: #25D366;
+}
+.telebot-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s, transform 0.15s;
+    font-family: inherit;
+}
+.telebot-wa-btn {
+    background: #25D366;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+}
+.telebot-wa-btn:hover {
+    background: #1ebe57;
+    transform: translateY(-1px);
+}
+.telebot-wa-btn svg {
+    flex-shrink: 0;
+}
+.telebot-link-btn {
+    background: linear-gradient(135deg, var(--telebot-primary) 0%, var(--telebot-primary-dark) 100%);
+    color: #fff !important;
+    box-shadow: 0 4px 14px rgba(0, 102, 204, 0.35);
+    letter-spacing: 0.01em;
+}
+.telebot-link-btn:hover {
+    background: linear-gradient(135deg, #0077e6 0%, var(--telebot-primary) 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 102, 204, 0.42);
+}
+.telebot-link-btn:active {
+    transform: translateY(0);
+}
+.telebot-link-btn svg {
+    flex-shrink: 0;
+}
+.telebot-link-btn span {
+    flex: 1;
+    text-align: center;
+}
+.telebot-link-btn-arrow {
+    opacity: 0.85;
+}
+.telebot-message-time {
+    font-size: 10px;
+    color: var(--telebot-text-muted);
+    margin-top: 4px;
+    padding: 0 4px;
+}
+.telebot-message-user .telebot-message-time { text-align: right; }
+
+/* Typing Indicator */
+.typing-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--telebot-text-muted);
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: typingBounce 1.4s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Quick Replies */
+.telebot-quick-replies {
+    padding: 8px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px solid var(--telebot-border);
+}
+.telebot-quick-reply {
+    padding: 6px 12px;
+    border: 1px solid var(--telebot-primary);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--telebot-primary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.telebot-quick-reply:hover {
+    background: var(--telebot-primary);
+    color: #fff;
+}
+
+/* Input Area */
+.telebot-input-area {
+    display: flex;
+    padding: 12px 16px;
+    gap: 8px;
+    border-top: 1px solid var(--telebot-border);
+    align-items: center;
+}
+.telebot-input-area input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid var(--telebot-border);
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    background: var(--telebot-bg);
+    color: var(--telebot-text);
+    font-family: inherit;
+}
+.telebot-input-area input:focus {
+    border-color: var(--telebot-primary);
+    box-shadow: 0 0 0 2px rgba(0,102,204,0.15);
+}
+.telebot-send-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--telebot-primary);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+.telebot-send-btn:hover { background: var(--telebot-primary-dark); }
+.telebot-send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.telebot-powered {
+    text-align: center;
+    padding: 6px;
+    font-size: 10px;
+    color: var(--telebot-text-muted);
+    border-top: 1px solid var(--telebot-border);
+}
+
+/* Error */
+.telebot-error {
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    text-align: center;
+    animation: fadeInUp 0.3s ease;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+/* Pre-Chat Form Overlay */
+.telebot-prechat {
+    position: absolute;
+    top: 72px;
+    bottom: 30px;
+    left: 0;
+    right: 0;
+    background: var(--telebot-bg);
+    z-index: 10;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    animation: fadeInUp 0.25s ease;
+}
+.telebot-prechat.hidden {
+    display: none !important;
+}
+.telebot-prechat-header {
+    text-align: center;
+    margin-bottom: 16px;
+}
+.telebot-prechat-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(0,102,204,0.1);
+    color: var(--telebot-primary);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.telebot-widget.dark .telebot-prechat-badge {
+    background: rgba(0,102,204,0.25);
+    color: #60A5FA;
+}
+.telebot-prechat-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--telebot-text);
+    margin-bottom: 4px;
+}
+.telebot-prechat-subtitle {
+    font-size: 12px;
+    color: var(--telebot-text-muted);
+}
+.telebot-type-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--telebot-bot-bg);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+.telebot-type-btn {
+    padding: 8px 10px;
+    border: none;
+    background: transparent;
+    color: var(--telebot-text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.telebot-type-btn.active {
+    background: var(--telebot-bg);
+    color: var(--telebot-primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.telebot-widget.dark .telebot-type-btn.active {
+    background: #1E293B;
+    color: #60A5FA;
+}
+.telebot-prechat-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+.telebot-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.telebot-form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--telebot-text);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.telebot-form-group input,
+.telebot-form-group textarea {
+    padding: 9px 12px;
+    border: 1px solid var(--telebot-border);
+    border-radius: 8px;
+    background: var(--telebot-bg);
+    color: var(--telebot-text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+.telebot-form-group input:focus,
+.telebot-form-group textarea:focus {
+    border-color: var(--telebot-primary);
+    box-shadow: 0 0 0 2px rgba(0,102,204,0.15);
+}
+.telebot-prechat-submit {
+    margin-top: 8px;
+    padding: 11px;
+    background: var(--telebot-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+.telebot-prechat-submit:hover {
+    background: var(--telebot-primary-dark);
+}
+.telebot-prechat-submit:active {
+    transform: scale(0.98);
+}
+.telebot-prechat-skip {
+    background: transparent;
+    border: none;
+    color: var(--telebot-text-muted);
+    font-size: 12px;
+    padding: 6px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: underline;
+    margin-top: 4px;
+}
+.telebot-prechat-skip:hover {
+    color: var(--telebot-text);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .telebot-widget { bottom: 10px; right: 10px; }
+    .telebot-chat-window {
+        width: calc(100vw - 20px);
+        height: calc(100vh - 100px);
+        bottom: 70px;
+        right: -10px;
+    }
+}
+
