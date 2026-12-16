@@ -1,59 +1,73 @@
-# Teleport Chatbot — Laravel
+# Teleport Chatbot Web
 
-## URL (XAMPP)
+Aplikasi web layanan internet **Teleport** berbasis Laravel 12 dan MySQL, dilengkapi halaman informasi publik, formulir order pemasangan, peta cakupan area, panel admin, serta widget chatbot **TeleBot** (NLP + integrasi Google Gemini API) dengan fitur takeover live chat oleh admin.
 
-Base: `http://localhost/chatbot_Web`  
-Akses **tanpa** `/public` di URL. Root `.htaccess` + `index.php` meneruskan request ke Laravel.
+## Teknologi
 
-| Area | URL |
-|------|-----|
-| Website | `http://localhost/chatbot_Web/` |
-| Admin | `http://localhost/chatbot_Web/admin` |
-| Admin login | `http://localhost/chatbot_Web/admin/login` |
-| Order | `http://localhost/chatbot_Web/order` |
-| Chat API | `http://localhost/chatbot_Web/api/telebot` |
+- PHP 8.2+ & Laravel 12
+- MySQL (`teleport_chatbot`)
+- Blade, Vanilla CSS/JS, Leaflet.js (peta cakupan area)
+- Google Gemini API (opsional, dikonfigurasi lewat panel admin)
 
-URL lama `.../public/...` di-redirect 301 ke versi tanpa `/public`.
+## Fitur Utama
 
-## Setup
+**Halaman Publik**
+- Beranda dengan daftar paket internet, paket premium, fitur layanan, dan alur berlangganan
+- Halaman Paket, Promo, FAQ, Profil Perusahaan, Kontak, dan Lokasi/Cakupan Area (Leaflet Map)
+- Formulir pendaftaran/order pemasangan beserta upload KTP dan titik koordinat lokasi
+- Widget chatbot TeleBot + dukungan mode maintenance
 
-1. Pastikan `.env` mengarah ke DB yang sama:
-   - `DB_DATABASE=teleport_chatbot`
-   - `DB_USERNAME=root`
-   - `DB_PASSWORD=`
-2. **Jangan** jalankan `php artisan migrate` untuk schema aplikasi (DB sudah ada lewat `database/schema_legacy.sql`).
-3. Login admin pakai akun tabel `administrator` (mis. `admin`).
+**Panel Admin (`/admin`)**
+- Manajemen paket internet & paket premium, fitur layanan, promo, FAQ, dan area layanan
+- Basis pengetahuan (Knowledge Base), riwayat percakapan AI, serta pengaturan prompt & API key Gemini
+- Live Chat (admin dapat mengambil alih sesi chat dari bot dan membalas langsung)
+- Manajemen order pemasangan (update status & export Excel), pesan kontak, riwayat gangguan, dan manajemen user admin
 
-## Struktur penting
+**Pembagian Role Admin**
+- `operator`: mengelola konten CMS, order, kontak, gangguan, live chat, dan pengaturan umum
+- `admin`: seluruh akses operator ditambah manajemen user dan riwayat percakapan
+- `superadmin`: akses penuh termasuk pengaturan AI Prompt dan API key
 
-- `app/Models` — Eloquent map ke tabel existing
-- `app/Http/Controllers` — route Laravel
-- `app/Support/HakAksesAdmin.php` — ACL role (operator / admin / superadmin)
-- `app/Support/PricingCatalog.php` — katalog retail/business + premium DB
-- `legacy/src/` — engine chat NLP/AI (`TeleportLegacy\`)
-- `public/widget` — TeleBot widget
+## Instalasi Lokal (XAMPP / Apache)
 
-## Fitur yang di-port
+1. Clone repository ke folder `htdocs` (misalnya `C:\xampp\htdocs\chatbot_Web` atau `D:\xampp\htdocs\chatbot_Web`).
+2. Install dependensi PHP:
+   ```bash
+   composer install
+   ```
+3. Salin file environment dan buat application key:
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
+4. Buat database MySQL bernama `teleport_chatbot`, lalu import file `database/teleport_chatbot_full.sql` (tidak perlu menjalankan `php artisan migrate` karena struktur tabel dan data awal sudah tersedia di file SQL tersebut).
+5. Sesuaikan koneksi database di `.env` jika berbeda dari default:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=teleport_chatbot
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+6. Akses lewat browser di `http://localhost/chatbot_Web` (root `.htaccess` dan `index.php` sudah meneruskan request tanpa perlu `/public` di URL).
+7. Login ke `/admin/login` menggunakan akun default pada tabel `administrator`, lalu tambahkan API key Google Gemini di menu pengaturan admin jika ingin mengaktifkan respons AI.
 
-### Publik
-- Home (carousel paket + premium + fitur + cara berlangganan CMS)
-- Paket, FAQ, Promo, Lokasi (Leaflet map), Kontak, Profil, Order
-- Chat API + widget
-- Maintenance mode (`website.enabled`)
+## Akses URL Lokal
 
-### Admin
-- Paket retail **+ paket premium**
-- Fitur layanan + CMS Cara Berlangganan
-- KB, FAQ, Promo, Area (peta picker), Order (quick update + export Excel), Kontak, Gangguan
-- Percakapan AI, User Management (+ matrix hak akses), Settings, AI Prompt (superadmin)
+| Halaman | URL |
+|---|---|
+| Website Publik | `http://localhost/chatbot_Web/` |
+| Form Order | `http://localhost/chatbot_Web/order` |
+| Panel Admin | `http://localhost/chatbot_Web/admin` |
+| Login Admin | `http://localhost/chatbot_Web/admin/login` |
+| Endpoint Chatbot | `http://localhost/chatbot_Web/api/telebot` |
 
-### Role
-| Role | Akses |
-|------|--------|
-| operator | CMS konten + settings |
-| admin | + users + chat |
-| superadmin | + AI Prompt |
+## Struktur Direktori
 
-## Catatan
-
-Kode lama ada di `legacy/` sebagai referensi. Logika chatbot tetap lewat `TeleportLegacy\`.
+- `app/Http/Controllers/` : controller halaman publik, API chatbot, dan panel admin
+- `app/Models/` : model Eloquent untuk tabel database `teleport_chatbot`
+- `app/Support/` : helper hak akses admin (`HakAksesAdmin`), katalog harga, dan konten langganan
+- `legacy/src/` : engine pemrosesan NLP, basis pengetahuan, order chatbot, dan integrasi Gemini (`TeleportLegacy\`)
+- `public/widget/` : script dan styling widget TeleBot
+- `database/teleport_chatbot_full.sql` : skema database dan data master awal
